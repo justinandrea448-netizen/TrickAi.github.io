@@ -1,0 +1,1 @@
+# TrickAi.github.io
