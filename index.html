@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">O</div>
+        <div>
+          <p class="eyebrow">Local Demo</p>
+          <h1>Orbit AI</h1>
+        </div>
+      </div>
+
+      <button class="primary-button" id="newChatButton" type="button">New chat</button>
+
+      <section class="sidebar-panel">
+        <div class="section-row">
+          <p class="section-label">Modes</p>
+          <span class="mini-badge" id="activeModeBadge">Chat</span>
+        </div>
+
+        <div class="mode-list">
+          <button class="mode-card active" type="button" data-mode="chat">
+            <strong>Chat</strong>
+            <span>Answer questions, plan work, and draft ideas.</span>
+          </button>
+          <button class="mode-card" type="button" data-mode="image">
+            <strong>Image Lab</strong>
+            <span>Generate stylized concept boards from prompts.</span>
+          </button>
+          <button class="mode-card" type="button" data-mode="research">
+            <strong>Deep Dive</strong>
+            <span>Return structured notes, angles, and next steps.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="sidebar-panel">
+        <div class="section-row">
+          <p class="section-label">Recent chats</p>
+          <span class="mini-badge" id="chatCount">0</span>
+        </div>
+        <div class="conversation-list" id="conversationList"></div>
+      </section>
+
+      <section class="sidebar-panel sidebar-note">
+        <p>This runs entirely in your browser, saves conversations locally, and includes prompt-based concept images for a believable AI app demo.</p>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <p class="eyebrow">AI style web app</p>
+          <h2 id="workspaceTitle">Start a conversation</h2>
+        </div>
+
+        <div class="header-badges">
+          <span class="mini-badge mini-badge-live">Demo mode</span>
+          <span class="mini-badge" id="messageCountBadge">0 messages</span>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div>
+          <p class="section-label">Workspace</p>
+          <h3>Text, image concepts, and exploratory answers in one flow.</h3>
+          <p class="hero-copy">This is a frontend-only ChatGPT-style experience. It feels like an AI product, works offline, and is ready for real API wiring later if you want to keep building it.</p>
+        </div>
+
+        <div class="hero-metrics">
+          <article>
+            <span id="totalChatsMetric">0</span>
+            <small>Saved chats</small>
+          </article>
+          <article>
+            <span id="totalImagesMetric">0</span>
+            <small>Generated images</small>
+          </article>
+          <article>
+            <span id="currentModeMetric">Chat</span>
+            <small>Current mode</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="chat-surface">
+        <div class="empty-state" id="emptyState">
+          <span class="empty-icon">+</span>
+          <h3>Ask for ideas, concepts, or image boards.</h3>
+          <p>Try prompts like “Plan a launch strategy”, “Design a cozy gaming setup poster”, or “Explain how to build a portfolio app”.</p>
+        </div>
+
+        <div class="message-stream" id="messageStream" hidden></div>
+      </section>
+
+      <form class="composer" id="composerForm">
+        <div class="attachment-strip" id="attachmentStrip" hidden></div>
+
+        <div class="composer-controls">
+          <label class="attach-button" for="attachmentInput">
+            <span>Attach</span>
+          </label>
+          <input id="attachmentInput" type="file" accept="image/*" multiple hidden>
+
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="Ask anything, sketch an image prompt, or explore a topic..."
+          ></textarea>
+
+          <button class="submit-button" id="sendButton" type="submit">Send</button>
+        </div>
+
+        <div class="composer-footer">
+          <div class="pill-row">
+            <button class="mode-pill active" type="button" data-mode="chat">Chat</button>
+            <button class="mode-pill" type="button" data-mode="image">Image Lab</button>
+            <button class="mode-pill" type="button" data-mode="research">Deep Dive</button>
+          </div>
+
+          <p class="composer-note">Real unlimited generation and unrestricted access would need a live backend, API keys, and provider limits. This demo keeps everything local and safe.</p>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
